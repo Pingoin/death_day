@@ -1,0 +1,53 @@
+/* dx compiles this to assets/tailwind.css on every build and while serving. */
+@import "tailwindcss" source(none);
+@source "./src/**/*.rs";
+@plugin "./vendor/daisyui.mjs" {
+  themes: false;
+  logs: false;
+}
+
+/* Colors from the Flutter app's dark Material 3 scheme (lib/ui/theme.dart). */
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "deathday";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #131315; /* surface: sidebar, buttons */
+  --color-base-200: #393c59; /* primaryContainer: page background */
+  --color-base-300: #3c3d49; /* secondaryContainer: selected sidebar item */
+  --color-base-content: #e5e1e4; /* onSurface */
+  --color-primary: #c2c4e8; /* cards */
+  --color-primary-content: #2b2e4b; /* text on cards */
+  --color-secondary: #c6c5d5;
+  --color-secondary-content: #2f2f3c;
+  --color-accent: #e9c342; /* gold: unselected sidebar labels */
+  --color-accent-content: #3c2f00;
+  --color-neutral: #131315;
+  --color-neutral-content: #c2c4e8;
+  --color-info: #c2c4e8;
+  --color-info-content: #2b2e4b;
+  --color-success: #c2c4e8;
+  --color-success-content: #2b2e4b;
+  --color-warning: #e9c342;
+  --color-warning-content: #3c2f00;
+  --color-error: #ffb4ab;
+  --color-error-content: #690005;
+
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+html,
+body,
+#main {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Noto Sans", sans-serif;
+}

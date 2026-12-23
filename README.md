@@ -12,9 +12,9 @@ illustrating statistical life expectancy only.
 
 > **Status:** the Flutter app in this repository is the current, working version
 > (0.9.5+7), on the Google Play internal test track. It is being ported to
-> [Dioxus](https://dioxuslabs.com/) (Rust), targeting Linux desktop first and Android
-> next. The port has not started yet, so this documentation describes the Flutter app
-> as it is today.
+> [Dioxus](https://dioxuslabs.com/) (Rust). The port already runs on Linux desktop, and
+> Android comes next. Until it replaces Flutter, the screens, features and layout below
+> describe the Flutter app.
 
 ## Screens
 
@@ -77,7 +77,21 @@ source_data/
 android/fastlane/           Retired deployment setup; still holds the store listing text
 ```
 
-## Development
+## Dioxus port
+
+Requires Rust, [`dx`](https://dioxuslabs.com/) 0.7 (`cargo install dioxus-cli --version
+0.7.10 --locked`), and the WebKitGTK development libraries. Node isn't needed.
+
+```sh
+dx serve --platform desktop                 # run with live reload
+cargo test
+dx build --platform desktop --release       # output in target/dx/death_day/release/linux/app
+```
+
+It uses Dioxus 0.7, `sqlx` with SQLite, Fluent through `dioxus-i18n`, and Tailwind with
+daisyUI. On Linux, data is stored in `~/.local/share/death_day/user_database.db`.
+
+## Flutter development
 
 Requires Flutter, plus [`just`](https://github.com/casey/just) for the build shortcut.
 

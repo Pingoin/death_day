@@ -1,0 +1,10 @@
+[application]
+name = "death_day"
+
+[web.app]
+title = "Death Day"
+
+[bundle]
+identifier = "eu.pingoin.death_day"
+publisher = "Pingoin"
+icon = ["assets/icon/icon.png"]
