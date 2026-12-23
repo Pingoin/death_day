@@ -12,8 +12,8 @@ illustrating statistical life expectancy only.
 
 > **Status:** the Flutter app in this repository is the current, working version
 > (0.9.5+7), on the Google Play internal test track. It is being ported to
-> [Dioxus](https://dioxuslabs.com/) (Rust). The port already runs on Linux desktop, and
-> Android comes next. Until it replaces Flutter, the screens, features and layout below
+> [Dioxus](https://dioxuslabs.com/) (Rust). The port runs on Linux desktop, and its
+> Android build is ready for a first test on a device. Until it replaces Flutter, the screens, features and layout below
 > describe the Flutter app.
 
 ## Screens
@@ -85,8 +85,15 @@ Requires Rust, [`dx`](https://dioxuslabs.com/) 0.7 (`cargo install dioxus-cli --
 ```sh
 dx serve --platform desktop                 # run with live reload
 cargo test
-dx build --platform desktop --release       # output in target/dx/death_day/release/linux/app
+just bundle-linux                           # output in target/dx/death_day/release/linux/app
+
+just debug                                  # install on a connected Android device
+just bundle                                 # build the .aab in build/
+just sign                                   # build and sign it for the Play Console
 ```
+
+The Android recipes also need the Android SDK and NDK, the Rust Android targets and a
+Java toolchain. They haven't been run on a real build yet.
 
 It uses Dioxus 0.7, `sqlx` with SQLite, Fluent through `dioxus-i18n`, and Tailwind with
 daisyUI. On Linux, data is stored in `~/.local/share/death_day/user_database.db`.

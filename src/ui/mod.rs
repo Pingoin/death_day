@@ -35,6 +35,11 @@ pub fn App() -> Element {
     });
 
     rsx! {
+        // `viewport-fit=cover` makes the status and navigation bar sizes available to CSS.
+        document::Meta {
+            name: "viewport",
+            content: "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover",
+        }
         document::Stylesheet { href: CSS }
         div {
             "data-theme": "deathday",

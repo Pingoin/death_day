@@ -48,3 +48,6 @@ death-day-449613-426af0a5f386.json
 
 # Rust / Dioxus
 /target/
+
+# Local settings, such as ANDROID_EMULATOR
+.env

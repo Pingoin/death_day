@@ -51,3 +51,14 @@ body,
   margin: 0;
   font-family: Roboto, "Noto Sans", sans-serif;
 }
+
+html {
+  background: #131315;
+}
+
+/* Android draws the app behind its status and navigation bars. */
+#main {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}

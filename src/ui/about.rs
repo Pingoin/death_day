@@ -5,8 +5,12 @@ use dioxus_i18n::t;
 
 use super::user_view::InfoCard;
 
-/// Android `versionCode` for this release. It has to increase with every upload.
-const BUILD_NUMBER: u32 = 8;
+/// The Android `versionCode`, set by the `just` recipes at build time. Builds made any
+/// other way show `dev`.
+const BUILD_NUMBER: &str = match option_env!("DEATH_DAY_VERSION_CODE") {
+    Some(version_code) => version_code,
+    None => "dev",
+};
 
 #[component]
 pub fn AboutPage() -> Element {

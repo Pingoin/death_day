@@ -8,7 +8,7 @@ app is and how the estimate works.
 Port this Flutter app to a well-documented **Dioxus (Rust)** app.
 
 - Current phase: the port runs on Linux desktop on the `dioxus-port` branch. Android
-  hasn't been started.
+  recipes and code are in place, but no Android build has been run yet.
 - The Flutter code is the reference for intended behavior until the port replaces it.
 
 Decisions so far:
@@ -76,12 +76,14 @@ Deliberate differences from the Flutter app:
 - The About page has a description and the disclaimer, both translated.
 - The database is new: a `birth_date` column and `sqlx` migrations, with no import of
   old data.
-- The version is 0.10.0, build 8. The build number is `BUILD_NUMBER` in `src/ui/about.rs`.
+- The version is 0.10.0, and the build number is now date-based (`YYYYMMDDHH`). The
+  `just` recipes set `DEATH_DAY_VERSION_CODE` at build time, so About and the Android
+  `versionCode` show the same number. Other builds, including `dx serve`, show `dev`.
 
 Not done or not verified:
 
-- **Android:** nothing has been built or run. The database path in `src/db.rs` is a
-  hard-coded, untested guess.
+- **Android:** see the checklist below. The database path in `src/db.rs` is hard-coded
+  and untested.
 - **Date field language:** it follows the webview's locale. German formatting in that
   field couldn't be checked because no German locale is installed on the test machine.
 - **UI tests:** `cargo test` covers the model, storage, language choice and date
@@ -91,6 +93,36 @@ Not done or not verified:
   outside it.
 - **Tailwind download:** GitHub wasn't reachable on the test machine, so `dx` ran Tailwind
   4.1.5 from npm rather than its own standalone download.
+
+### Android
+
+`just bundle` builds `build/death_day-<version>-<code>.aab`, and `just sign` also signs it
+with the upload key (`keystore` and `key_alias` at the top of the `justfile`). Upload the
+result by hand in the Play Console. `just debug` installs on a connected device.
+
+`dx` regenerates the Android project in `target/`, so these settings live in the recipes:
+
+- `patch` sets the SDK levels, `versionCode` and `versionName`, and the launcher label.
+  Without it, the label would be `DeathDay`.
+- `icon` replaces the default launcher icon with `resources/android/`. These are the same
+  PNGs as the Flutter app, kept separately so they survive removing `android/`.
+
+The recipes were only tested with stand-ins for `dx`, Gradle and `jarsigner`, against
+`dx`'s real project template. `dx`'s template also always adds the `INTERNET` permission,
+which the app doesn't use and which is relevant to the Play data safety form.
+
+Check on a real device:
+
+- [ ] `just bundle` builds, including the bundled SQLite C code for both targets
+- [ ] Users persist after closing the app (the hard-coded database path)
+- [ ] The sidebar isn't hidden behind the status or navigation bar (edge-to-edge at target
+  SDK 36), and the status bar icons are readable
+- [ ] A German system language gives German text and date format
+- [ ] The date and gender pickers work, and the on-screen keyboard doesn't cover the form
+- [ ] Buy me a coffee opens the browser
+- [ ] The back button behaves sensibly
+- [ ] The launcher shows the right icon and "Death Day"
+- [ ] About shows the same build number as the Play Console
 
 ## Tone of the product
 
@@ -281,8 +313,6 @@ Cards have 20 px padding and elevation 5.
 
 - Releases are now manual: build the `.aab` with `just build-android`, then upload it
   in the Play Console.
-- `justfile`: `build-android`, and `deploy-android`, which uploads through fastlane
-  (retired, don't use).
 - `.github/workflows/android-release.yaml`: on any tag or manual trigger, runs
   `flutter build apk` and `flutter build appbundle`. It doesn't test, analyze, sign or
   publish anything.
@@ -364,8 +394,7 @@ macOS, or against real SQLite.
   In the port, `MALE_INPUTS` and `FEMALE_INPUTS` have to match the fit, and a test
   checks this.
 - Never commit `android/key.properties`, keystores or the Play service account JSON.
-- Don't run `just deploy-android` or any fastlane lane: they publish to Google Play, and
-  fastlane is retired.
+- Don't run any fastlane lane: they publish to Google Play, and fastlane is retired.
 - Add new user-facing strings to both `.ftl` files. A test checks they define the same
   strings. The `.arb` files belong to the Flutter app.
 - Update this file and the README when behavior changes or an issue is resolved.
